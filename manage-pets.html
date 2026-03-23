@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Pets — PawFarm Admin</title>
+  <meta name="description" content="View and manage all pets in your PawFarm inventory." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo"><span class="logo-icon">🐾</span><span class="logo-text">PawFarm</span></div>
+    <button class="sidebar-close" id="sidebarClose"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+  </div>
+  <nav class="sidebar-nav"><ul>
+    <li><a href="index.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span><span class="nav-label">Dashboard</span></a></li>
+    <li><a href="add-pet.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span class="nav-label">Add Pets</span></a></li>
+    <li><a href="manage-pets.html" class="nav-item active"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="nav-label">Manage Pets</span></a></li>
+    <li><a href="sales.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><span class="nav-label">Sales</span></a></li>
+    <li><a href="reports.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><span class="nav-label">Reports</span></a></li>
+    <li><a href="settings.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span class="nav-label">Settings</span></a></li>
+  </ul></nav>
+  <div class="sidebar-footer"><div class="user-mini"><div class="user-avatar-sm">J</div><span>John Admin</span></div></div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      <div class="page-title-wrap">
+        <h1 class="page-title">Manage Pets</h1>
+        <span class="breadcrumb">Home / Manage Pets</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="add-pet.html" class="btn btn-primary btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add Pet
+      </a>
+      <div class="profile-wrap" id="profileBtn">
+        <button class="profile-btn"><div class="user-avatar">J</div><span class="user-name">John</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="settings.html" class="dropdown-item">Settings</a>
+          <a href="#" class="dropdown-item logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="card" style="overflow:visible;">
+
+      <!-- TABLE TOOLBAR -->
+      <div class="table-toolbar">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" placeholder="Search pets…" id="search-input" style="width:220px;" />
+        </div>
+        <div class="filter-bar">
+          <select class="filter-select" id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Bird">Bird</option>
+            <option value="Fish">Fish</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Reptile">Reptile</option>
+          </select>
+          <select class="filter-select" id="filterStatus">
+            <option value="">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Low Stock">Low Stock</option>
+            <option value="Sold Out">Sold Out</option>
+          </select>
+          <select class="filter-select" id="sortBy">
+            <option value="">Sort by…</option>
+            <option value="name">Name A–Z</option>
+            <option value="qty-asc">Qty Low–High</option>
+            <option value="qty-desc">Qty High–Low</option>
+            <option value="price-asc">Price Low–High</option>
+            <option value="price-desc">Price High–Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="petsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pet</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="petsTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-header">
+      <span>Edit Pet</span>
+      <button class="modal-close" id="modalClose">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="form-group">
+          <label for="editName">Name</label>
+          <input type="text" id="editName" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="editCategory">Category</label>
+          <select id="editCategory" class="form-select">
+            <option>Dog</option><option>Cat</option><option>Bird</option>
+            <option>Fish</option><option>Rabbit</option><option>Reptile</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editQty">Quantity</label>
+          <input type="number" id="editQty" class="form-input" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="editPrice">Price (₹)</label>
+          <input type="number" id="editPrice" class="form-input" min="0" step="0.01" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalSave">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <span>Confirm Delete</span>
+      <button class="modal-close" id="deleteModalClose"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.9rem;color:var(--gray-600);">Are you sure you want to delete <strong id="deleteTarget"></strong>? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="deleteCancel">Cancel</button>
+      <button class="btn btn-danger" id="deleteConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" style="position:fixed;bottom:28px;right:28px;background:var(--gray-800);color:#fff;padding:12px 20px;border-radius:var(--radius-lg);display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600;box-shadow:var(--shadow-lg);transform:translateY(80px);opacity:0;transition:all .3s ease;z-index:9999;">
+  <span id="toastMsg">Done</span>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  let pets = [
+    { id:1, emoji:'🐕', name:'Golden Retriever', breed:'Purebred', category:'Dog', qty:3,  price:18000, status:'Low Stock' },
+    { id:2, emoji:'🐈', name:'Persian Cat',      breed:'Longhair', category:'Cat', qty:5,  price:12500, status:'Low Stock' },
+    { id:3, emoji:'🦜', name:'Budgerigar',        breed:'Green Wing',category:'Bird',qty:7, price:650,   status:'Low Stock' },
+    { id:4, emoji:'🐠', name:'Betta Fish',        breed:'Halfmoon',  category:'Fish',qty:8, price:350,   status:'Low Stock' },
+    { id:5, emoji:'🐇', name:'Holland Lop',       breed:'Lop',       category:'Rabbit',qty:9,price:2200, status:'Low Stock' },
+    { id:6, emoji:'🦎', name:'Bearded Dragon',    breed:'Pogona',    category:'Reptile',qty:2,price:5500,status:'Low Stock' },
+    { id:7, emoji:'🐕', name:'Pomeranian',        breed:'Toy',       category:'Dog', qty:14, price:22000,status:'Available' },
+    { id:8, emoji:'🐈', name:'Siamese Cat',       breed:'Traditional',category:'Cat',qty:11,price:11000,status:'Available' },
+    { id:9, emoji:'🦜', name:'African Grey Parrot',breed:'Congo',    category:'Bird',qty:6,  price:45000,status:'Low Stock' },
+    { id:10,emoji:'🐠', name:'Goldfish',           breed:'Fantail',  category:'Fish',qty:48, price:120,  status:'Available' },
+    { id:11,emoji:'🐕', name:'Labrador Retriever', breed:'Black Lab', category:'Dog',qty:0,  price:16000,status:'Sold Out' },
+    { id:12,emoji:'🐈', name:'Maine Coon',         breed:'Longhair',  category:'Cat',qty:22, price:15000,status:'Available' },
+  ];
+
+  let filteredPets = [...pets];
+  let currentPage = 1;
+  const perPage = 8;
+  let editingId = null;
+  let deletingId = null;
+
+  const tbody       = document.getElementById('petsTableBody');
+  const pagination  = document.getElementById('pagination');
+  const searchInput = document.getElementById('search-input');
+  const filterCat   = document.getElementById('filterCategory');
+  const filterStat  = document.getElementById('filterStatus');
+  const sortBy      = document.getElementById('sortBy');
+  const toast       = document.getElementById('toast');
+  const toastMsg    = document.getElementById('toastMsg');
+
+  function showToast(msg) {
+    toastMsg.textContent = msg;
+    toast.style.transform = 'translateY(0)';
+    toast.style.opacity   = '1';
+    setTimeout(() => { toast.style.transform = 'translateY(80px)'; toast.style.opacity = '0'; }, 3000);
+  }
+
+  function statusClass(s) {
+    if (s === 'Available') return 'status-available';
+    if (s === 'Low Stock')  return 'status-low';
+    return 'status-sold';
+  }
+
+  function render() {
+    const start = (currentPage - 1) * perPage;
+    const page  = filteredPets.slice(start, start + perPage);
+
+    tbody.innerHTML = page.map((p, i) => `
+      <tr class="fade-up" style="animation-delay:${i*0.04}s">
+        <td style="color:var(--gray-400);font-size:.8rem;">${p.id}</td>
+        <td>
+          <div class="pet-name-cell">
+            <div class="pet-thumb">${p.emoji}</div>
+            <div class="pet-name-info">
+              <span class="pet-name">${p.name}</span>
+              <span class="pet-breed">${p.breed}</span>
+            </div>
+          </div>
+        </td>
+        <td><span style="font-size:.82rem;color:var(--gray-500);">${p.category}</span></td>
+        <td><strong style="color:${p.qty === 0 ? 'var(--red-400)' : p.qty < 10 ? 'var(--orange-400)' : 'var(--gray-700)'};">${p.qty}</strong></td>
+        <td style="font-weight:600;">₹${p.price.toLocaleString('en-IN')}</td>
+        <td><span class="status-badge ${statusClass(p.status)}">${p.status}</span></td>
+        <td>
+          <div class="actions">
+            <button class="action-btn view"   title="View"   onclick="viewPet(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+            <button class="action-btn edit"   title="Edit"   onclick="editPet(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+            <button class="action-btn delete" title="Delete" onclick="deletePet(${p.id}, '${p.name}')"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    if (page.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--gray-400);">No pets found.</td></tr>';
+    }
+
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const total = Math.ceil(filteredPets.length / perPage);
+    if (total <= 1) { pagination.innerHTML = ''; return; }
+    let html = '';
+    if (currentPage > 1) html += `<button class="page-btn" onclick="goPage(${currentPage-1})">‹</button>`;
+    for (let i = 1; i <= total; i++) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+    }
+    if (currentPage < total) html += `<button class="page-btn" onclick="goPage(${currentPage+1})">›</button>`;
+    pagination.innerHTML = html;
+  }
+
+  window.goPage = (p) => { currentPage = p; render(); };
+
+  function applyFilters() {
+    const q    = searchInput.value.toLowerCase();
+    const cat  = filterCat.value;
+    const stat = filterStat.value;
+    const sort = sortBy.value;
+
+    filteredPets = pets.filter(p => {
+      const matchQ    = !q    || p.name.toLowerCase().includes(q) || p.breed.toLowerCase().includes(q);
+      const matchCat  = !cat  || p.category === cat;
+      const matchStat = !stat || p.status === stat;
+      return matchQ && matchCat && matchStat;
+    });
+
+    if (sort === 'name')       filteredPets.sort((a,b) => a.name.localeCompare(b.name));
+    if (sort === 'qty-asc')    filteredPets.sort((a,b) => a.qty - b.qty);
+    if (sort === 'qty-desc')   filteredPets.sort((a,b) => b.qty - a.qty);
+    if (sort === 'price-asc')  filteredPets.sort((a,b) => a.price - b.price);
+    if (sort === 'price-desc') filteredPets.sort((a,b) => b.price - a.price);
+
+    currentPage = 1;
+    render();
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  filterCat.addEventListener('change', applyFilters);
+  filterStat.addEventListener('change', applyFilters);
+  sortBy.addEventListener('change', applyFilters);
+
+  /* EDIT */
+  window.editPet = (id) => {
+    const p = pets.find(x => x.id === id);
+    if (!p) return;
+    editingId = id;
+    document.getElementById('editName').value     = p.name;
+    document.getElementById('editCategory').value = p.category;
+    document.getElementById('editQty').value      = p.qty;
+    document.getElementById('editPrice').value    = p.price;
+    document.getElementById('editModal').classList.add('open');
+  };
+
+  document.getElementById('modalClose').onclick  = closeEdit;
+  document.getElementById('modalCancel').onclick = closeEdit;
+  function closeEdit() { document.getElementById('editModal').classList.remove('open'); editingId = null; }
+
+  document.getElementById('modalSave').onclick = () => {
+    const p = pets.find(x => x.id === editingId);
+    if (!p) return;
+    p.name     = document.getElementById('editName').value;
+    p.category = document.getElementById('editCategory').value;
+    p.qty      = parseInt(document.getElementById('editQty').value) || 0;
+    p.price    = parseFloat(document.getElementById('editPrice').value) || 0;
+    p.status   = p.qty === 0 ? 'Sold Out' : p.qty < 10 ? 'Low Stock' : 'Available';
+    closeEdit();
+    applyFilters();
+    showToast('✅ Pet updated successfully!');
+  };
+
+  /* VIEW */
+  window.viewPet = (id) => {
+    const p = pets.find(x => x.id === id);
+    if (!p) return;
+    alert(`${p.emoji} ${p.name}\nCategory: ${p.category}\nBreed: ${p.breed}\nQty: ${p.qty}\nPrice: ₹${p.price.toLocaleString('en-IN')}\nStatus: ${p.status}`);
+  };
+
+  /* DELETE */
+  window.deletePet = (id, name) => {
+    deletingId = id;
+    document.getElementById('deleteTarget').textContent = name;
+    document.getElementById('deleteModal').classList.add('open');
+  };
+
+  document.getElementById('deleteModalClose').onclick = closeDelete;
+  document.getElementById('deleteCancel').onclick     = closeDelete;
+  function closeDelete() { document.getElementById('deleteModal').classList.remove('open'); deletingId = null; }
+
+  document.getElementById('deleteConfirm').onclick = () => {
+    pets = pets.filter(x => x.id !== deletingId);
+    closeDelete();
+    applyFilters();
+    showToast('🗑️ Pet deleted.');
+  };
+
+  render();
+});
+</script>
+</body>
+</html>

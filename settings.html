@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings — PawFarm Admin</title>
+  <meta name="description" content="Configure your PawFarm admin settings." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo"><span class="logo-icon">🐾</span><span class="logo-text">PawFarm</span></div>
+    <button class="sidebar-close" id="sidebarClose"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+  </div>
+  <nav class="sidebar-nav"><ul>
+    <li><a href="index.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span><span class="nav-label">Dashboard</span></a></li>
+    <li><a href="add-pet.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span class="nav-label">Add Pets</span></a></li>
+    <li><a href="manage-pets.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="nav-label">Manage Pets</span></a></li>
+    <li><a href="sales.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><span class="nav-label">Sales</span></a></li>
+    <li><a href="reports.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><span class="nav-label">Reports</span></a></li>
+    <li><a href="settings.html" class="nav-item active"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span class="nav-label">Settings</span></a></li>
+  </ul></nav>
+  <div class="sidebar-footer"><div class="user-mini"><div class="user-avatar-sm">J</div><span>John Admin</span></div></div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      <div class="page-title-wrap">
+        <h1 class="page-title">Settings</h1>
+        <span class="breadcrumb">Home / Settings</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="profile-wrap" id="profileBtn">
+        <button class="profile-btn"><div class="user-avatar">J</div><span class="user-name">John</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="settings.html" class="dropdown-item">Settings</a>
+          <a href="#" class="dropdown-item logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="settings-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+
+        <!-- Profile -->
+        <div class="page-card" style="margin-bottom:20px;">
+          <div class="setting-section">
+            <h3>Profile</h3>
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:20px;">
+              <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--green-400),var(--green-600));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;flex-shrink:0;">J</div>
+              <div>
+                <p style="font-weight:700;color:var(--gray-800);">John Admin</p>
+                <p style="font-size:.8rem;color:var(--gray-400);margin-top:2px;">john@pawfarm.com</p>
+                <button class="btn btn-outline btn-sm" style="margin-top:8px;">Change Avatar</button>
+              </div>
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="form-group">
+                <label for="settingName">Full Name</label>
+                <input type="text" id="settingName" class="form-input" value="John Admin" />
+              </div>
+              <div class="form-group">
+                <label for="settingEmail">Email</label>
+                <input type="email" id="settingEmail" class="form-input" value="john@pawfarm.com" />
+              </div>
+              <div class="form-group">
+                <label for="settingPhone">Phone</label>
+                <input type="tel" id="settingPhone" class="form-input" value="+91 98765 43210" />
+              </div>
+              <div class="form-group">
+                <label for="settingRole">Role</label>
+                <input type="text" id="settingRole" class="form-input" value="Shop Owner" readonly style="background:var(--gray-100);color:var(--gray-500);" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+              <button class="btn btn-primary" id="saveProfile">Save Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="page-card">
+          <div class="setting-section">
+            <h3>Change Password</h3>
+            <div class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="passOld">Current Password</label>
+                <input type="password" id="passOld" class="form-input" placeholder="••••••••" />
+              </div>
+              <div class="form-group">
+                <label for="passNew">New Password</label>
+                <input type="password" id="passNew" class="form-input" placeholder="••••••••" />
+              </div>
+              <div class="form-group">
+                <label for="passConfirm">Confirm New Password</label>
+                <input type="password" id="passConfirm" class="form-input" placeholder="••••••••" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+              <button class="btn btn-primary" id="savePass">Update Password</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+
+        <!-- Shop Info -->
+        <div class="page-card" style="margin-bottom:20px;">
+          <div class="setting-section">
+            <h3>Shop Information</h3>
+            <div class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="shopName">Shop Name</label>
+                <input type="text" id="shopName" class="form-input" value="PawFarm Pet Store" />
+              </div>
+              <div class="form-group">
+                <label for="shopAddr">Address</label>
+                <textarea id="shopAddr" class="form-textarea" rows="2">123 Pet Street, Kozhikode, Kerala, 673001</textarea>
+              </div>
+              <div class="form-group">
+                <label for="shopPhone">Shop Phone</label>
+                <input type="tel" id="shopPhone" class="form-input" value="+91 0495 223 3456" />
+              </div>
+              <div class="form-group">
+                <label for="shopGST">GST Number</label>
+                <input type="text" id="shopGST" class="form-input" placeholder="22AAAAA0000A1Z5" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+              <button class="btn btn-primary" id="saveShop">Save Shop Info</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="page-card" style="margin-bottom:20px;">
+          <div class="setting-section">
+            <h3>Notifications</h3>
+            <div class="toggle-row">
+              <div class="toggle-info"><p>Low Stock Alerts</p><span>Notify when quantity &lt; 10</span></div>
+              <label class="toggle">
+                <input type="checkbox" checked id="togLowStock" />
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><p>New Sale Notifications</p><span>Notify on each transaction</span></div>
+              <label class="toggle">
+                <input type="checkbox" checked id="togSale" />
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><p>Daily Summary Email</p><span>End-of-day report email</span></div>
+              <label class="toggle">
+                <input type="checkbox" id="togEmail" />
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+            </div>
+            <div class="toggle-row" style="border-bottom:none;">
+              <div class="toggle-info"><p>Weekly Report</p><span>Weekly analytics digest</span></div>
+              <label class="toggle">
+                <input type="checkbox" checked id="togWeekly" />
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Low stock threshold -->
+        <div class="page-card">
+          <div class="setting-section">
+            <h3>Stock Alert Threshold</h3>
+            <div class="form-group">
+              <label for="stockThresh">Alert when quantity is below</label>
+              <input type="number" id="stockThresh" class="form-input" value="10" min="1" max="100" style="max-width:120px;" />
+            </div>
+            <div class="form-group" style="margin-top:14px;">
+              <label for="currency">Currency</label>
+              <select id="currency" class="form-select" style="max-width:200px;">
+                <option value="INR" selected>₹ Indian Rupee (INR)</option>
+                <option value="USD">$ US Dollar (USD)</option>
+                <option value="EUR">€ Euro (EUR)</option>
+              </select>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+              <button class="btn btn-primary" id="savePrefs">Save Preferences</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="page-card" style="border-color:var(--red-100);background:#fffafa;">
+      <div class="setting-section" style="margin-bottom:0;">
+        <h3 style="color:var(--red-500);">Danger Zone</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <p style="font-weight:600;color:var(--gray-800);font-size:.88rem;">Delete All Data</p>
+            <p style="font-size:.78rem;color:var(--gray-400);margin-top:2px;">Permanently delete all pets, sales and records. This cannot be undone.</p>
+          </div>
+          <button class="btn btn-danger" id="dangerDelete">Delete All Data</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" style="position:fixed;bottom:28px;right:28px;background:var(--gray-800);color:#fff;padding:12px 20px;border-radius:var(--radius-lg);display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600;box-shadow:var(--shadow-lg);transform:translateY(80px);opacity:0;transition:all .3s ease;z-index:9999;">
+  <span id="toastMsg">Saved!</span>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.style.transform = 'translateY(0)'; toast.style.opacity = '1';
+    setTimeout(() => { toast.style.transform = 'translateY(80px)'; toast.style.opacity = '0'; }, 3000);
+  }
+
+  document.getElementById('saveProfile').addEventListener('click', () => showToast('✅ Profile saved!'));
+  document.getElementById('savePass').addEventListener('click', () => {
+    const n = document.getElementById('passNew').value;
+    const c = document.getElementById('passConfirm').value;
+    if (n !== c) { showToast('❌ Passwords do not match!'); return; }
+    showToast('✅ Password updated!');
+  });
+  document.getElementById('saveShop')?.addEventListener('click', () => showToast('✅ Shop info saved!'));
+  document.getElementById('savePrefs')?.addEventListener('click', () => showToast('✅ Preferences saved!'));
+  document.getElementById('dangerDelete')?.addEventListener('click', () => {
+    if (confirm('⚠️ Are you absolutely sure? This will delete ALL data and cannot be undone.')) {
+      showToast('🗑️ All data cleared.');
+    }
+  });
+});
+</script>
+</body>
+</html>

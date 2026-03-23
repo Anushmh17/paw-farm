@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales — PawFarm Admin</title>
+  <meta name="description" content="View and manage all sales transactions in PawFarm." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo"><span class="logo-icon">🐾</span><span class="logo-text">PawFarm</span></div>
+    <button class="sidebar-close" id="sidebarClose"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+  </div>
+  <nav class="sidebar-nav"><ul>
+    <li><a href="index.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span><span class="nav-label">Dashboard</span></a></li>
+    <li><a href="add-pet.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span class="nav-label">Add Pets</span></a></li>
+    <li><a href="manage-pets.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="nav-label">Manage Pets</span></a></li>
+    <li><a href="sales.html" class="nav-item active"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><span class="nav-label">Sales</span></a></li>
+    <li><a href="reports.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><span class="nav-label">Reports</span></a></li>
+    <li><a href="settings.html" class="nav-item"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span class="nav-label">Settings</span></a></li>
+  </ul></nav>
+  <div class="sidebar-footer"><div class="user-mini"><div class="user-avatar-sm">J</div><span>John Admin</span></div></div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      <div class="page-title-wrap">
+        <h1 class="page-title">Sales</h1>
+        <span class="breadcrumb">Home / Sales</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="profile-wrap" id="profileBtn">
+        <button class="profile-btn"><div class="user-avatar">J</div><span class="user-name">John</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="settings.html" class="dropdown-item">Settings</a>
+          <a href="#" class="dropdown-item logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-cards">
+      <div class="summary-card fade-up">
+        <div class="summary-label">Today's Sales</div>
+        <div class="summary-value">₹18,000</div>
+        <div class="summary-sub">▲ 2 transactions today</div>
+      </div>
+      <div class="summary-card fade-up">
+        <div class="summary-label">This Week</div>
+        <div class="summary-value">₹84,500</div>
+        <div class="summary-sub">▲ 14% vs last week</div>
+      </div>
+      <div class="summary-card fade-up">
+        <div class="summary-label">This Month</div>
+        <div class="summary-value">₹3,24,000</div>
+        <div class="summary-sub">▲ 18% vs last month</div>
+      </div>
+    </div>
+
+    <!-- SALES TABLE CARD -->
+    <div class="card">
+      <div class="table-toolbar" style="flex-wrap:wrap;gap:14px;">
+        <div style="font-weight:700;color:var(--gray-800);font-size:.95rem;">Transaction History</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div class="date-filter">
+            <label>From:</label>
+            <input type="date" class="date-input" id="dateFrom" value="2026-03-01" />
+            <label>To:</label>
+            <input type="date" class="date-input" id="dateTo" value="2026-03-23" />
+            <button class="btn btn-outline btn-sm" id="applyDate">Apply</button>
+          </div>
+          <select class="filter-select" id="catFilter">
+            <option value="">All Categories</option>
+            <option>Dog</option><option>Cat</option><option>Bird</option>
+            <option>Fish</option><option>Rabbit</option><option>Reptile</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="exportBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Txn ID</th>
+              <th>Pet</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Amount</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody">
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="salesPagination"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const sales = [
+    { id:'TXN-001', emoji:'🐕', pet:'Pomeranian',      category:'Dog',    qty:1, amount:22000, customer:'Ravi Kumar',        date:'2026-03-23', status:'Completed' },
+    { id:'TXN-002', emoji:'🐈', pet:'Siamese Cat',     category:'Cat',    qty:1, amount:11000, customer:'Priya Sharma',      date:'2026-03-22', status:'Completed' },
+    { id:'TXN-003', emoji:'🦜', pet:'African Grey Pair',category:'Bird',  qty:2, amount:90000, customer:'Arun Nair',         date:'2026-03-21', status:'Completed' },
+    { id:'TXN-004', emoji:'🐠', pet:'Goldfish (10)',   category:'Fish',   qty:10,amount:1200,  customer:'Sunita Patel',      date:'2026-03-20', status:'Completed' },
+    { id:'TXN-005', emoji:'🐕', pet:'Golden Retriever',category:'Dog',    qty:1, amount:18000, customer:'Mohan Das',         date:'2026-03-19', status:'Completed' },
+    { id:'TXN-006', emoji:'🐇', pet:'Holland Lop',     category:'Rabbit', qty:2, amount:4400,  customer:'Deepa Menon',       date:'2026-03-18', status:'Completed' },
+    { id:'TXN-007', emoji:'🦎', pet:'Bearded Dragon',  category:'Reptile',qty:1, amount:5500,  customer:'Kiran Reddy',       date:'2026-03-17', status:'Completed' },
+    { id:'TXN-008', emoji:'🐈', pet:'Persian Cat',     category:'Cat',    qty:1, amount:12500, customer:'Anjali Singh',      date:'2026-03-16', status:'Completed' },
+    { id:'TXN-009', emoji:'🦜', pet:'Budgerigar (4)',  category:'Bird',   qty:4, amount:2600,  customer:'Raj Patel',         date:'2026-03-15', status:'Refunded'  },
+    { id:'TXN-010', emoji:'🐕', pet:'Labrador',        category:'Dog',    qty:1, amount:16000, customer:'Santhosh Kumar',    date:'2026-03-14', status:'Completed' },
+    { id:'TXN-011', emoji:'🐠', pet:'Betta Fish (Pair)',category:'Fish',  qty:2, amount:700,   customer:'Nithya Krishnan',   date:'2026-03-13', status:'Completed' },
+    { id:'TXN-012', emoji:'🐕', pet:'Pomeranian Pair', category:'Dog',    qty:2, amount:44000, customer:'Arjun Shah',        date:'2026-03-12', status:'Pending'   },
+  ];
+
+  let filtered = [...sales];
+  let page = 1;
+  const perPage = 8;
+
+  const tbody      = document.getElementById('salesTableBody');
+  const pagination = document.getElementById('salesPagination');
+  const catFilter  = document.getElementById('catFilter');
+
+  function statusClass(s) {
+    if (s === 'Completed') return 'status-available';
+    if (s === 'Pending')   return 'status-low';
+    return 'status-sold';
+  }
+
+  function render() {
+    const start = (page - 1) * perPage;
+    const rows  = filtered.slice(start, start + perPage);
+    tbody.innerHTML = rows.map(s => `
+      <tr>
+        <td style="font-size:.78rem;color:var(--gray-400);font-weight:600;">${s.id}</td>
+        <td>
+          <div class="pet-name-cell">
+            <div class="pet-thumb" style="font-size:16px;">${s.emoji}</div>
+            <span class="pet-name" style="font-size:.85rem;">${s.pet}</span>
+          </div>
+        </td>
+        <td style="font-size:.82rem;color:var(--gray-500);">${s.category}</td>
+        <td style="text-align:center;font-weight:600;">${s.qty}</td>
+        <td style="font-weight:700;color:var(--green-600);">₹${s.amount.toLocaleString('en-IN')}</td>
+        <td style="font-size:.83rem;">${s.customer}</td>
+        <td style="font-size:.8rem;color:var(--gray-400);">${s.date}</td>
+        <td><span class="status-badge ${statusClass(s.status)}">${s.status}</span></td>
+      </tr>
+    `).join('');
+
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="padding:40px;text-align:center;color:var(--gray-400);">No transactions found.</td></tr>';
+    }
+
+    const total = Math.ceil(filtered.length / perPage);
+    if (total <= 1) { pagination.innerHTML = ''; return; }
+    let html = '';
+    if (page > 1) html += `<button class="page-btn" onclick="goPage(${page-1})">‹</button>`;
+    for (let i = 1; i <= total; i++) html += `<button class="page-btn ${i===page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    if (page < total) html += `<button class="page-btn" onclick="goPage(${page+1})">›</button>`;
+    pagination.innerHTML = html;
+  }
+
+  window.goPage = (p) => { page = p; render(); };
+
+  catFilter.addEventListener('change', () => {
+    const cat = catFilter.value;
+    filtered = cat ? sales.filter(s => s.category === cat) : [...sales];
+    page = 1; render();
+  });
+
+  document.getElementById('applyDate').addEventListener('click', () => {
+    const from = document.getElementById('dateFrom').value;
+    const to   = document.getElementById('dateTo').value;
+    filtered = sales.filter(s => s.date >= from && s.date <= to);
+    page = 1; render();
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const rows = [['Txn ID','Pet','Category','Qty','Amount','Customer','Date','Status'],
+      ...filtered.map(s => [s.id, s.pet, s.category, s.qty, s.amount, s.customer, s.date, s.status])];
+    const csv = rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'pawfarm_sales.csv'; a.click();
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
