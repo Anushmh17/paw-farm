@@ -130,6 +130,15 @@
                 <option value="other">Other</option>
               </select>
             </div>
+            <!-- OTHER CATEGORY INPUT -->
+            <div class="form-group full" id="otherCategoryGroup" style="display:none;">
+              <label for="otherCategoryInput">New Category Name *</label>
+              <div class="other-category-row">
+                <input type="text" id="otherCategoryInput" class="form-input" placeholder="e.g. Hamster, Turtle…" autocomplete="off" />
+                <button type="button" class="btn btn-primary btn-add-cat" id="addCategoryBtn">Add</button>
+              </div>
+              <p class="other-cat-hint">Press <kbd>Enter</kbd> or click <strong>Add</strong> to save this category to the list.</p>
+            </div>
             <div class="form-group">
               <label for="petBreed">Breed / Variety *</label>
               <input type="text" id="petBreed" class="form-input" placeholder="e.g. Labrador Mix" required />
@@ -299,6 +308,79 @@
 #pairPriceSection, #singlePriceSection {
   transition: all 0.25s ease;
 }
+/* Other category row */
+.other-category-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.other-category-row .form-input {
+  flex: 1;
+}
+.btn-add-cat {
+  padding: 10px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#otherCategoryGroup {
+  animation: slideDown 0.25s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.other-cat-hint {
+  margin-top: 7px;
+  font-size: .78rem;
+  color: var(--gray-400);
+}
+.other-cat-hint kbd {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: .76rem;
+  font-family: inherit;
+}
+/* ── Mobile fixes (add-pet page only) ── */
+@media (max-width: 640px) {
+  .page-card {
+    padding: 18px 14px;
+    border-radius: var(--radius-lg);
+    /* prevent the card itself from overflowing the viewport */
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .tab-bar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: .8rem;
+  }
+  .price-section {
+    grid-template-columns: 1fr !important;
+  }
+  .other-category-row {
+    flex-wrap: wrap;
+  }
+  .btn-add-cat {
+    width: 100%;
+    justify-content: center;
+  }
+  .radio-group {
+    gap: 8px;
+  }
+  .radio-label {
+    padding: 9px 12px;
+    font-size: .82rem;
+  }
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -325,6 +407,54 @@
 <script src="js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+
+  /* ── Other Category Logic ── */
+  const categorySelect      = document.getElementById('petCategory');
+  const otherCategoryGroup  = document.getElementById('otherCategoryGroup');
+  const otherCategoryInput  = document.getElementById('otherCategoryInput');
+  const addCategoryBtn      = document.getElementById('addCategoryBtn');
+
+  categorySelect.addEventListener('change', () => {
+    if (categorySelect.value === 'other') {
+      otherCategoryGroup.style.display = '';
+      otherCategoryInput.focus();
+    } else {
+      otherCategoryGroup.style.display = 'none';
+      otherCategoryInput.value = '';
+    }
+  });
+
+  function addCustomCategory() {
+    const name = otherCategoryInput.value.trim();
+    if (!name) {
+      otherCategoryInput.focus();
+      otherCategoryInput.style.borderColor = 'var(--danger, #ef4444)';
+      setTimeout(() => otherCategoryInput.style.borderColor = '', 1500);
+      return;
+    }
+    // Avoid duplicates (case-insensitive)
+    const existing = Array.from(categorySelect.options).find(
+      opt => opt.text.toLowerCase() === name.toLowerCase()
+    );
+    if (existing) {
+      categorySelect.value = existing.value;
+      otherCategoryGroup.style.display = 'none';
+      otherCategoryInput.value = '';
+      return;
+    }
+    // Insert new option just before "Other"
+    const otherOption = Array.from(categorySelect.options).find(opt => opt.value === 'other');
+    const newOption   = new Option(name.charAt(0).toUpperCase() + name.slice(1), name.toLowerCase().replace(/\s+/g, '-'));
+    categorySelect.insertBefore(newOption, otherOption);
+    categorySelect.value = newOption.value;
+    otherCategoryGroup.style.display = 'none';
+    otherCategoryInput.value = '';
+  }
+
+  addCategoryBtn.addEventListener('click', addCustomCategory);
+  otherCategoryInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); addCustomCategory(); }
+  });
 
   /* ── Source tabs (Dealer / Customer) ── */
   const tabs = document.querySelectorAll('#sourceTabs .tab-btn');

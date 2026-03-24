@@ -173,6 +173,117 @@
   <span id="toastMsg">Done</span>
 </div>
 
+<style>
+@media (max-width: 640px) {
+
+  /* hide the scrollable wrapper overflow */
+  #petsTable { display: block; }
+
+  /* hide thead entirely */
+  #petsTable thead { display: none; }
+
+  /* each row = a card */
+  #petsTable tbody   { display: block; }
+  #petsTable tbody tr {
+    display: block;
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    margin: 8px 0;
+    padding: 12px 14px 10px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* hide all <td>s by default, we'll selectively show them */
+  #petsTable tbody td { display: none; padding: 0; border: none; }
+
+  /* ── Row 1: Pet cell + category ── */
+  #petsTable tbody td:nth-child(2),   /* Pet name/emoji */
+  #petsTable tbody td:nth-child(3) {  /* Category */
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  /* Pet cell takes up most space */
+  #petsTable tbody td:nth-child(2) {
+    flex: 1;
+    width: calc(100% - 80px);
+  }
+
+  /* ── Row 2 info bar: qty + price + status ── */
+  #petsTable tbody td:nth-child(4),  /* Qty */
+  #petsTable tbody td:nth-child(5),  /* Price */
+  #petsTable tbody td:nth-child(6) { /* Status */
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .78rem;
+    padding: 6px 0 2px;
+  }
+  #petsTable tbody td:nth-child(4)::before { content: "Qty: "; color: var(--gray-400); font-size: .75rem; }
+  #petsTable tbody td:nth-child(5)::before { content: "· "; color: var(--gray-300); }
+
+  /* Force them onto their own line below pet name */
+  #petsTable tbody td:nth-child(4) { margin-top: 6px; clear: both; }
+
+  /* ── Row 3: Actions full width ── */
+  #petsTable tbody td:nth-child(7) { /* Actions */
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top: 1px solid var(--gray-100);
+    width: 100%;
+  }
+
+  /* Make action buttons slightly bigger for touch */
+  #petsTable .action-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Make the pet thumb a bit smaller to save space */
+  .pet-thumb { width: 32px; height: 32px; font-size: 16px; }
+
+  /* Row info display: use flex column to stack blocks */
+  #petsTable tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Row wrapper override for cleaner layout */
+  #petsTable tbody td:nth-child(2) { order: 1; flex: 1; }
+  #petsTable tbody td:nth-child(3) { 
+    order: 2; 
+    flex: 0 0 auto; 
+    display: inline-flex;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  #petsTable tbody td:nth-child(4) { order: 3; flex: 0 0 auto; }
+  #petsTable tbody td:nth-child(5) { order: 4; flex: 0 0 auto; }
+  #petsTable tbody td:nth-child(6) { order: 5; flex: 0 0 auto; margin-left: auto; }
+  #petsTable tbody td:nth-child(7) { order: 6; flex: 0 0 100%; }
+
+  /* Hide # column on mobile */
+  #petsTable tbody td:nth-child(1) { display: none; }
+
+  /* toolbar tweaks */
+  .table-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .table-toolbar .search-wrap { width: 100%; }
+  .table-toolbar .search-input { width: 100% !important; }
+  .filter-bar { flex-wrap: wrap; }
+  .filter-bar .filter-select { flex: 1 1 calc(33% - 8px); min-width: 90px; }
+}
+</style>
+
 <script src="js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
